@@ -16,9 +16,9 @@ int main() {
     serverAddr.sin_family = AF_INET;
     serverAddr.sin_port = htons(5000);
     serverAddr.sin_addr.s_addr = inet_addr("127.0.0.1");
-    ifstream file("text.rtf", ios::binary);
+    ifstream file("text.bat", ios::binary);
     if (!file) {
-        cout << "Файл не знайдено\n";
+        cout << "Файл text.bat не знайдено\n";
         return 1;
     }
     char buffer[1024];
@@ -30,7 +30,7 @@ int main() {
 
         cout << "Відправлено: " << bytes << " байт\n";
     }
-    cout << "Файл відправлено\n";
+    cout << "Файл text.bat відправлено\n";
     file.close();
     closesocket(clientSocket);
     WSACleanup();
